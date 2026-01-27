@@ -21,6 +21,7 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
 ]
 dependencies = [
+    "adbutils>=2.12.0",
     # Add runtime dependencies if needed
     "numpy>=2.2.6",
     "pyside6>=6.10.1",
