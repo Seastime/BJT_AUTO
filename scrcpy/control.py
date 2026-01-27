@@ -319,4 +319,3 @@ class ControlSender:
         self.touch(end_x, end_y, const.ACTION_UP)
         self.is_touching = False
 
-control.py
