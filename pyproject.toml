@@ -22,12 +22,18 @@ classifiers = [
 ]
 dependencies = [
     # Add runtime dependencies if needed
+    "numpy>=2.2.6",
+    "pyside6>=6.10.1",
 ]
 
 [project.optional-dependencies]
 dev = [
     # Add development dependencies if needed
 ]
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple/"
+default = true
 
 [tool.setuptools.packages.find]
 where = ["."]
