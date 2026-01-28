@@ -12,7 +12,7 @@ config = r'--psm 7 -c tessedit_char_whitelist=0123456789'
 #gray_3s=cv2.cvtColor(corpped,cv2.COLOR_BGR2GRAY)
 #ret3s,binary3s=cv2.threshold(gray_3s,0,255,cv2.THRESH_BINARY+cv2.THRESH_OTSU)
 while True:
-    frame=cv2.imread('./renoOrgin/total_tableList_real.jpg')
+    frame=cv2.imread('./doc/reno_orginal_pic/reno_orginal_tableList.jpg')
     w,h=175,60
     table1=frame[1280:1340,225:400]
     table2=frame[1280:1340,745:920]
