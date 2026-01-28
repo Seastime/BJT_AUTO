@@ -1,13 +1,10 @@
 import cv2
 import numpy
 import pytesseract
-from paddle.base.libpaddle.eager.ops.legacy import frame
 
 pytesseract.pytesseract.tesseract_cmd = r'E:\Tesseract-OCR\tesseract.exe'
 lang = "eng"
 config = r'--psm 7 -c tessedit_char_whitelist=0123456789'
-cap=cv2.VideoCapture('jypic/jygame.mp4')
-fps=cap.get(cv2.CAP_PROP_FPS)
 
 #img=cv2.imread('./cash.png')
 #corpped=img[0:80,:]

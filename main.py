@@ -21,7 +21,7 @@ import win_loss_Class,MatchHandlerClass,lineChangeClass
 import autoClass
 import threading
 import StairsClass
-import simpleOcrClassPaddle
+#import simpleOcrClassPaddle
 import const
 
 
@@ -345,7 +345,7 @@ class Win(QMainWindow):
 #文字识别服务
         self.ocr_thread = ocrClass.OCRThread()
        # self.table_choice_thread = eightRegionsOcrClass.OCRAreaMonitor(const.MONITOR_REGIONS)
-        self.table_choice_moniter = simpleOcrClassPaddle.OCRAreaMonitor(const.MONITOR_REGIONS)
+       # self.table_choice_moniter = simpleOcrClassPaddle.OCRAreaMonitor(const.MONITOR_REGIONS)
 
         #模板匹配服务
 
