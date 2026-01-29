@@ -21,7 +21,7 @@ import win_loss_Class,MatchHandlerClass,lineChangeClass
 import autoClass
 import threading
 import StairsClass
-import simpleOcrClassPaddle
+#import simpleOcrClassPaddle
 import const
 
 
@@ -336,16 +336,16 @@ class Win(QMainWindow):
         self.radio1.toggled.connect(self.on_choice)
         self.radio2.toggled.connect(self.on_choice)
 #定时器服务
-        self.timer=QTimer(self)
-        self.mtimer_Work=QTimer(self)
-        self.mtimer_reset=QTimer(self)
-        self.htimer_fail = QTimer(self)
+        self.timer=QTimer(self)   #用于界面时间mian显示时间
+        self.mtimer_Work=QTimer(self) #用于检测是否正常游戏
+        self.mtimer_reset=QTimer(self) #用于重置游戏流程
+        self.htimer_fail = QTimer(self) #用于失败重置
 
 
 #文字识别服务
         self.ocr_thread = ocrClass.OCRThread()
        # self.table_choice_thread = eightRegionsOcrClass.OCRAreaMonitor(const.MONITOR_REGIONS)
-        self.table_choice_moniter = simpleOcrClassPaddle.OCRAreaMonitor(const.MONITOR_REGIONS)
+       # self.table_choice_moniter = simpleOcrClassPaddle.OCRAreaMonitor(const.MONITOR_REGIONS)
 
         #模板匹配服务
 
@@ -526,7 +526,7 @@ class Win(QMainWindow):
             QMessageBox.warning(self, "范围错误", "请输入1-100000之间的数字！")
             return
 
-        # 2. 原有逻辑（仅在输入有效时执行）
+        # 2. 调低手机背光
         subprocess.run(
             ["adb", "shell", "settings", "put", "system", "screen_brightness", "0"],
             check=False,
@@ -541,7 +541,7 @@ class Win(QMainWindow):
 
         if not self.mtimer_Work.isActive():
             self.mtimer_Work.start(1000 * 60 * 15)
-            print('checkWoringStart')#5分钟定时器
+            print('checkWorkingStart')#5分钟定时器
 
         # if not self.mtimer_reset.isActive():
         #     self.mtimer_reset.start(1000 * 60 * 30)
