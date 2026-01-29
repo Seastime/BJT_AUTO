@@ -48,4 +48,3 @@ table1=orginal[1280:1280+50,220:220+175]
 cv2.imshow('table1',table1)
 cv2.imwrite('./ocr_fial_file/test1.png',table1)
 cv2.waitKey()
-

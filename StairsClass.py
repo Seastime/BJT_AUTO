@@ -167,4 +167,4 @@ if __name__ == "__main__":
     print("\n分层下注序列:")
     print(f"安全层序列: {level_sequences[0]}")
     print(f"平衡层序列: {level_sequences[1]}")
-    print(f"进取层序列: {level_sequences[2]}")   
+    print(f"进取层序列: {level_sequences[2]}") 

@@ -50,4 +50,4 @@ class OCRThread(QThread):
     def safe_stop(self):
         self.running = False
         print('中止OCR线程')
-        self.wait()  # 等待线程完全退出  
+        self.wait()  # 等待线程完全退出 

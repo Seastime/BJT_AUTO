@@ -248,4 +248,3 @@ class TemplateMatchingThread(QThread):
         self.running = False
         self.wait(500)  # 等待线程退出
         print('多模板匹配线程已停止')
-
