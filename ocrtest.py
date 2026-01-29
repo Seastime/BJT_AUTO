@@ -19,6 +19,7 @@ while True:
     table3=frame[1850:1910,225:400]
     table4=frame[1850:1910,745:920]
     temp=frame[500:,:]
+    
     gray=cv2.cvtColor(table3,cv2.COLOR_BGR2GRAY)
     ret2,binary1=cv2.threshold(gray,50,255,cv2.THRESH_BINARY)
     gray2 = cv2.cvtColor(table4, cv2.COLOR_BGR2GRAY)

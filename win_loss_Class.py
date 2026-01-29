@@ -14,7 +14,7 @@ class TemplateMatchingThread(QThread):
     # 定义不同模板的匹配结果信号
     win_result = Signal(dict)
     loss_result = Signal(dict)
-    fair_result = Signal(dict)
+    #fair_result = Signal(dict)
     win_loss_error_occurred = Signal(str)  # 错误信号
 
     def __init__(self,
@@ -42,8 +42,8 @@ class TemplateMatchingThread(QThread):
             self.add_template('win', win_frame)
         if loss_frame is not None:
             self.add_template('loss', loss_frame)
-        if fair_frame is not None:
-            self.add_template('fair', fair_frame)
+        # if fair_frame is not None:
+        #     self.add_template('fair', fair_frame)
 
         # 记录每个模板的最后匹配时间（用于防止重复匹配）
         self.last_match_time = {name: 0 for name in self.templates.keys()}
@@ -198,8 +198,8 @@ class TemplateMatchingThread(QThread):
                         elif template_name == 'loss':
                             self.loss_result.emit(result_data)
                             print('loss')
-                        elif template_name == 'fair':
-                            self.fair_result.emit(result_data)
+                        # elif template_name == 'fair':
+                        #     self.fair_result.emit(result_data)
 
 
                         print(f'{template_name}匹配成功，已暂停该模板60秒')

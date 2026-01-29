@@ -67,8 +67,10 @@ class TemplateMatchingHandler(QObject):
             time.sleep(4)
             if random.randint(0,1):
                 self.client.control.click(328,960, times=1)
+                #选择旗舰厅
             else:
                 self.client.control.click(135, 960, times=1)
+                #选择全部厅
             time.sleep(1)
             self.client.control.click(753, 1600, times=1)
             time.sleep(1)
@@ -88,7 +90,7 @@ class TemplateMatchingHandler(QObject):
                 print("▶️ 恢复模板匹配线程，操作执行完毕！")
 
     @Slot(dict)
-    def handle_tableList_match_auto(self, result_data: dict,tableIndex):
+    def handle_tableList_match_auto(self,tableIndex):
         """处理表格列表模板匹配结果的槽函数"""
         print("\n📊 表格列表模板匹配成功!")
         #self._print_match_details(result_data)
@@ -816,17 +818,18 @@ class TemplateMatchingHandler(QObject):
             time.sleep(0.5)
             self.client.control.click(550, 2100)  #清楚任务栏
             time.sleep(0.5)
-            self.client.control.swipeTo(960,1690,360,1690,0.1)
-            time.sleep(0.1)
-            self.client.control.swipeTo(960, 1690, 360, 1690,0.1)
-            time.sleep(0.1)
-            self.client.control.swipeTo(960, 1690, 360, 1690,0.1)
-            time.sleep(0.1)
-            self.client.control.swipeTo(960, 1690, 360, 1690,0.1)
-            time.sleep(0.1)
-            self.client.control.swipeTo(960, 1690, 360, 1690,0.1)
+            # self.client.control.swipeTo(960,1690,360,1690,0.1)
+            # time.sleep(0.1)
+            # self.client.control.swipeTo(960, 1690, 360, 1690,0.1)
+            # time.sleep(0.1)
+            # self.client.control.swipeTo(960, 1690, 360, 1690,0.1)
+            # time.sleep(0.1)
+            # self.client.control.swipeTo(960, 1690, 360, 1690,0.1)
+            # time.sleep(0.1)
+            # self.client.control.swipeTo(960, 1690, 360, 1690,0.1)
             time.sleep(5)
-            self.client.control.click(650, 300,0.3)
+            self.client.control.click(650, 1450,0.3)
+            time.sleep(5)
             subprocess.run(
                 ["adb", "shell", "settings", "put", "system", "screen_brightness", "0"],
                 check=False,

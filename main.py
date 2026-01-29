@@ -21,7 +21,8 @@ import win_loss_Class,MatchHandlerClass,lineChangeClass
 import autoClass
 import threading
 import StairsClass
-#import simpleOcrClassPaddle
+import simpleOcrClassPaddle
+import random
 import const
 
 
@@ -345,37 +346,37 @@ class Win(QMainWindow):
 #文字识别服务
         self.ocr_thread = ocrClass.OCRThread()
        # self.table_choice_thread = eightRegionsOcrClass.OCRAreaMonitor(const.MONITOR_REGIONS)
-       # self.table_choice_moniter = simpleOcrClassPaddle.OCRAreaMonitor(const.MONITOR_REGIONS)
+        self.table_choice_moniter = simpleOcrClassPaddle.OCRAreaMonitor(const.MONITOR_REGIONS)
 
         #模板匹配服务
 
         self.lineChange_thread=lineChangeClass.TemplateMatchingThread(threshold=0.95,
                                                                     state_manager=self.operation_state)
         self.lineChange_thread.add_template(name='opt',
-                                            template_path='./pic_template/reno_opt_template.jpg')
+                                            template_path='./doc/pic_template/reno_opt_template.jpg')
         self.lineChange_thread.add_template(name='gameMode',
-                                            template_path='./pic_template/reno_game_mode_template.jpg')
+                                            template_path='./doc/pic_template/reno_game_mode_template.jpg')
         self.lineChange_thread.add_template(name='tableList',
-                                            template_path='./pic_template/reno_table_list_template.jpg')
+                                            template_path='./doc/pic_template/reno_table_list_template.jpg')
         self.lineChange_thread.add_template(name='betBegin',
-                                            template_path='./pic_template/reno_begin_template.jpg')
+                                            template_path='./doc/pic_template/reno_begin_template.jpg')
         self.lineChange_thread.add_template(name='lineChange',
-                                            template_path='pic_template/reno_lineChangeTemplate.png')
+                                            template_path='./doc/pic_template/reno_lineChangeTemplate.jpg')
         self.lineChange_thread.add_template(name='software',
-                                            template_path='pic_template/reno_software.png')
+                                            template_path='./doc/pic_template/reno_software.png')
         self.lineChange_thread.add_template(name='washCard',
-                                            template_path='pic_template/reno_washCard.png')
+                                            template_path='./doc/pic_template/reno_washCard.jpg')
         self.lineChange_thread.add_template(name='home',
-                                            template_path='pic_template/reno_home_template.jpg')
+                                            template_path='./doc/pic_template/reno_home_template.jpg')
 
         self.win_loss_thread=win_loss_Class.TemplateMatchingThread(threshold=0.95,
                                                                     state_manager=self.operation_state)
         self.win_loss_thread.add_template(name='win',
-                                            template_path='./pic_template/reno_win_page.png')
+                                            template_path='./doc/pic_template/reno_win_page.png')
         self.win_loss_thread.add_template(name='loss',
-                                            template_path='./pic_template/reno_loss_page.png')
-        self.win_loss_thread.add_template(name='fair',
-                                          template_path='./pic_template/reno_fair_page.png')
+                                            template_path='./doc/pic_template/reno_loss_page.png')
+        # self.win_loss_thread.add_template(name='fair',
+        #                                   template_path='./doc/pic_template/reno_fair_page.png')
 
         self.base=10
         self.nextBetMount=1
@@ -404,7 +405,7 @@ class Win(QMainWindow):
         #切换线路处理
         self.win_loss_thread.win_result.connect(self.update_win_match_result)
         self.win_loss_thread.loss_result.connect(self.update_loss_match_result)
-        self.win_loss_thread.fair_result.connect(self.update_fair_match_result)
+        #self.win_loss_thread.fair_result.connect(self.update_fair_match_result)
 
         self.lineChange_thread.home_match_result.connect(self.handle_resetHome)
 
@@ -619,29 +620,11 @@ class Win(QMainWindow):
     # 在 handle_tableList 方法中修改
     def handle_tableList(self, result_data=None):
         # 提交任务并获取Future对象
-        future = self.thread_pool.submit(
-            self.table_choice_moniter._process_frame,
-            self.frame_view.copy()  # 使用副本避免竞争
-        )
-
-        # 定义超时回调函数
-        def on_timeout():
-            if not future.done():  # 若任务未完成
-                future.cancel()  # 强制取消任务
-                # 执行超时后的处理逻辑（例如更新GUI状态）
-                self.on_table_index_result(None, result_data, is_timeout=True)
-
-        # 创建定时器线程（3秒后触发超时）
-        timeout_timer = threading.Timer(60.0, on_timeout)
-        timeout_timer.start()  # 启动超时监控
-
-        # 添加正常完成回调
-        def on_completion(f):
-            timeout_timer.cancel()  # 任务完成时取消超时计时器
-            if not f.cancelled():  # 若任务未被取消
-                self.on_table_index_result(f.result(), result_data)
-
-        future.add_done_callback(on_completion)
+        tableNumb=random.randint(0, 3)
+        self.thread_pool.submit(
+                    self.match_Handler.handle_tableList_match_auto,
+                    tableNumb
+                )
 
     # 新增回调方法
     def on_table_index_result(self, tableIndex, result_data,is_timeout=False):
@@ -651,7 +634,6 @@ class Win(QMainWindow):
             if tableIndex is not None:
                 self.thread_pool.submit(
                     self.match_Handler.handle_tableList_match_auto,
-                    result_data,
                     tableIndex
                 )
             else:
