@@ -1048,8 +1048,6 @@ class Win(QMainWindow):
         if frame is not None:
 
             ratio = self.max_width / max(self.client.resolution)
-
-
             # 每帧线路检测
             self.frame_view = frame[:]
             self.lineChange_thread.set_current_frame(self.frame_view)
