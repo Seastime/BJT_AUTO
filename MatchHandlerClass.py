@@ -139,7 +139,7 @@ class TemplateMatchingHandler(QObject):
 
 
     @Slot(dict)
-    def handle_betBegin_match_auto(self, result_data: dict,betMount : int) :
+    def handle_betBegin_match_auto(self, result_data: dict,betMount : int,betColor : int) :
         """处理下注开始模板匹配结果的槽函数"""
         #print("\n💰 下注开始模板匹配成功!")
         #self._print_match_details(result_data)
@@ -162,15 +162,15 @@ class TemplateMatchingHandler(QObject):
                     self.client.control.click(531, 1553, times=1)
                     time.sleep(0.5)
                     #选择P or B
-                    #if random.randint(0,1):
+                    if not betColor:
+                        time.sleep(0.5)
+                        self.client.control.click(204,1286,times=betMount,duration=0.1)
+                        print(f'bet {betMount*self.base}')
+                    else:
+                        time.sleep(0.5)
+                        self.client.control.click(880,1281,times=betMount,duration=0.1)
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
-                    self.client.control.click(204,1286,times=betMount,duration=0.1)
-                    print(f'bet {betMount*100}')
-                    # else:
-                    #     time.sleep(0.5)
-                    #     self.client.control.click(880,1281,times=betMount,duration=0.1)
-                    #     print(f'bet {betMount * 100}')
-                    # time.sleep(0.5)
                     #确认BET
                     self.client.control.click(888,1447,times=2)
                     time.sleep(0.5)
@@ -180,18 +180,18 @@ class TemplateMatchingHandler(QObject):
                     self.client.control.click(531, 1553, times=1)
                     time.sleep(0.5)
                     #选择P or B
-                    if random.randint(0,1):
+                    if not betColor:
                         time.sleep(0.5)
                         self.client.control.click(204,1286,times=1,duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount*100}')
+                        print(f'bet {betMount*self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880,1281,times=1,duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
                     #确认BET
                     self.client.control.click(888,1447,times=2)
@@ -202,14 +202,14 @@ class TemplateMatchingHandler(QObject):
                     self.client.control.click(531, 1553, times=1)
                     time.sleep(0.5)
                     #选择P or B
-                    if random.randint(0,1):
+                    if not betColor:
                         time.sleep(0.5)
                         self.client.control.click(204,1286,times=1,duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount*100}')
+                        print(f'bet {betMount*self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880,1281,times=1,duration=0.1)
@@ -217,7 +217,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(880, 1281, times=1, duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
                     #确认BET
                     self.client.control.click(888,1447,times=2)
@@ -228,18 +228,18 @@ class TemplateMatchingHandler(QObject):
                     self.client.control.click(531, 1553, times=1)
                     time.sleep(0.5)
                     #选择P or B
-                    if random.randint(0,1):
+                    if not betColor:
                         time.sleep(0.5)
                         self.client.control.click(204,1286,times=1,duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount*100}')
+                        print(f'bet {betMount*self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880,1281,times=1,duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
                     # double
                     self.client.control.click(553, 1447, times=1)
@@ -256,18 +256,18 @@ class TemplateMatchingHandler(QObject):
                     self.client.control.click(531, 1553, times=1)
                     time.sleep(0.5)
                     #选择P or B
-                    if random.randint(0,1):
+                    if not betColor:
                         time.sleep(0.5)
                         self.client.control.click(204,1286,times=1,duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount*100}')
+                        print(f'bet {betMount*self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880,1281,times=1,duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
                     # double
                     self.client.control.click(553, 1447, times=1)
@@ -281,18 +281,18 @@ class TemplateMatchingHandler(QObject):
                     self.client.control.click(531, 1553, times=1)
                     time.sleep(0.5)
                     #选择P or B
-                    if random.randint(0,1):
+                    if not betColor:
                         time.sleep(0.5)
                         self.client.control.click(204,1286,times=1,duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount*100}')
+                        print(f'bet {betMount*self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880,1281,times=1,duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
                     # double
                     self.client.control.click(553, 1447, times=1)
@@ -309,7 +309,7 @@ class TemplateMatchingHandler(QObject):
                     self.client.control.click(531, 1553, times=1)
                     time.sleep(0.5)
                     #选择P or B
-                    if random.randint(0,1):
+                    if not betColor:
                         time.sleep(0.5)
                         self.client.control.click(204,1286,times=1,duration=0.1)
                         time.sleep(0.5)
@@ -322,7 +322,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount*100}')
+                        print(f'bet {betMount*self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880,1281,times=1,duration=0.1)
@@ -336,7 +336,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
                     #确认BET
                     self.client.control.click(888,1447,times=2)
@@ -347,7 +347,7 @@ class TemplateMatchingHandler(QObject):
                     self.client.control.click(531, 1553, times=1)
                     time.sleep(0.5)
                     #选择P or B
-                    if random.randint(0,1):
+                    if not betColor:
                         time.sleep(0.5)
                         self.client.control.click(204,1286,times=1,duration=0.1)
                         time.sleep(0.5)
@@ -357,7 +357,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount*100}')
+                        print(f'bet {betMount*self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880,1281,times=1,duration=0.1)
@@ -368,7 +368,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
 
                     time.sleep(0.5)
                     #确认BET
@@ -390,7 +390,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
@@ -401,7 +401,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     # double
                     time.sleep(0.5)
                     self.client.control.click(553, 1447, times=1)
@@ -415,7 +415,7 @@ class TemplateMatchingHandler(QObject):
                     self.client.control.click(531, 1553, times=1)
                     time.sleep(0.5)
                     #选择P or B
-                    if random.randint(0,1):
+                    if not betColor:
                         time.sleep(0.5)
                         self.client.control.click(204,1286,times=1,duration=0.1)
                         time.sleep(0.5)
@@ -430,7 +430,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount*100}')
+                        print(f'bet {betMount*self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880,1281,times=1,duration=0.1)
@@ -446,7 +446,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
                     #确认BET
                     self.client.control.click(888,1447,times=2)
@@ -457,14 +457,14 @@ class TemplateMatchingHandler(QObject):
                     self.client.control.click(531, 1553, times=1)
                     time.sleep(0.5)
                     #选择P or B
-                    if random.randint(0,1):
+                    if not betColor:
                         time.sleep(0.5)
                         self.client.control.click(204,1286,times=1,duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount*100}')
+                        print(f'bet {betMount*self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880,1281,times=1,duration=0.1)
@@ -472,7 +472,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(880, 1281, times=1, duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
                     # double
                     self.client.control.click(553, 1447, times=1)
@@ -493,7 +493,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(204, 1286, times=1, duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
@@ -501,7 +501,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(880, 1281, times=1, duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
                     # double
                     self.client.control.click(553, 1447, times=1)
@@ -532,7 +532,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
@@ -547,7 +547,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
                     # 确认BET
                     self.client.control.click(888, 1447, times=2)
@@ -558,7 +558,7 @@ class TemplateMatchingHandler(QObject):
                     self.client.control.click(531, 1553, times=1)
                     time.sleep(0.5)
                     #选择P or B
-                    if random.randint(0,1):
+                    if not betColor:
                         time.sleep(0.5)
                         self.client.control.click(204,1286,times=1,duration=0.1)
                         time.sleep(0.5)
@@ -570,7 +570,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount*100}')
+                        print(f'bet {betMount*self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880,1281,times=1,duration=0.1)
@@ -583,7 +583,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
 
                     time.sleep(0.5)
@@ -596,7 +596,7 @@ class TemplateMatchingHandler(QObject):
                     self.client.control.click(531, 1553, times=1)
                     time.sleep(0.5)
                     #选择P or B
-                    if random.randint(0,1):
+                    if not betColor:
                         time.sleep(0.5)
                         self.client.control.click(204,1286,times=1,duration=0.1)
                         time.sleep(0.5)
@@ -611,7 +611,7 @@ class TemplateMatchingHandler(QObject):
                         time.sleep(0.5)
                         self.client.control.click(553, 1447, times=1)
 
-                        print(f'bet {betMount*100}')
+                        print(f'bet {betMount*self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880,1281,times=1,duration=0.1)
@@ -626,7 +626,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(880, 1281, times=1, duration=0.1)
                         time.sleep(0.5)
                         self.client.control.click(553, 1447, times=1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
                     #确认BET
                     self.client.control.click(888,1447,times=2)
@@ -637,7 +637,7 @@ class TemplateMatchingHandler(QObject):
                     self.client.control.click(531, 1553, times=1)
                     time.sleep(0.5)
                     #选择P or B
-                    if random.randint(0,1):
+                    if not betColor:
                         time.sleep(0.5)
                         self.client.control.click(204,1286,times=1,duration=0.1)
                         time.sleep(0.5)
@@ -653,7 +653,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(204, 1286, times=1, duration=0.1)
-                        print(f'bet {betMount*100}')
+                        print(f'bet {betMount*self.base}')
                     else:
                         time.sleep(0.5)
                         self.client.control.click(880,1281,times=1,duration=0.1)
@@ -670,7 +670,7 @@ class TemplateMatchingHandler(QObject):
                         self.client.control.click(553, 1447, times=1)
                         time.sleep(0.5)
                         self.client.control.click(880, 1281, times=1, duration=0.1)
-                        print(f'bet {betMount * 100}')
+                        print(f'bet {betMount * self.base}')
                     time.sleep(0.5)
                     #确认BET
                     self.client.control.click(888,1447,times=2)

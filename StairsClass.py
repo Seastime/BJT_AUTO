@@ -18,6 +18,7 @@ class StaircaseBettingSystem:
         # 下注历史记录：存储元组(层级, 索引位置, 下注额)
         self.bet_history = []
 
+    
     def get_bet(self) -> int:
         """获取当前下注额并记录历史"""
         level_idx = self.level_index[self.current_level]

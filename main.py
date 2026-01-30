@@ -7,7 +7,7 @@ import os
 from PySide6.QtWidgets import (QApplication,QWidget,QPushButton,
                                QLineEdit,QHBoxLayout,QVBoxLayout,
                                QMainWindow,QLabel,QGroupBox,
-                               QFormLayout,QMessageBox, QRadioButton)
+                               QFormLayout,QMessageBox, QRadioButton,QCheckBox)
 from PySide6.QtGui import QImage,QPixmap,QMouseEvent,QKeyEvent,QIntValidator
 from adbutils import adb
 import scrcpy
@@ -88,6 +88,7 @@ class Win(QMainWindow):
 
         #投屏信息窗变量
         self.cash=0.00
+        self.cash_goal=0
         self.cash_img=np.zeros((cashh,cashw,3),np.uint8)
         self.cashBet=0.00
         self.confidence=-1
@@ -254,6 +255,13 @@ class Win(QMainWindow):
         widget3_buddylayout.addWidget(self.timelabel)
         widget3.setLayout(widget3_buddylayout)
 
+        self.video_display_checkbox = QCheckBox('显示视频流', widget2)
+        self.video_display_checkbox.setChecked(True)  # Default to show video
+        btnlayout.addWidget(self.video_display_checkbox)
+
+        # Connect the checkbox to a slot function
+        self.video_display_checkbox.stateChanged.connect(self.toggle_video_display)
+        
 
 
         #组装各窗口
@@ -380,6 +388,7 @@ class Win(QMainWindow):
 
         self.base=10
         self.nextBetMount=1
+        self.betcolor = 1  #第一注下注BANK  
         #负追阶梯缆
 
         self.baseBetList =[[1, 2, 3, 4, 5],  # 第一层基码序列
@@ -579,8 +588,8 @@ class Win(QMainWindow):
             self.win_loss_thread.stop()
 
         # 启动秒级定时器（如果尚未激活）
-        if self.timer.isActive():
-            self.timer.stop()
+        # if self.timer.isActive():
+        #     self.timer.stop()
 
         # 启动5分钟定时器（如果尚未激活）
         if self.mtimer_Work.isActive():
@@ -604,11 +613,12 @@ class Win(QMainWindow):
         # 每帧文字识别
         self.cash_img=self.frame_view[cashy:cashy+cashh,cashx:cashx+cashw]
         self.ocr_thread.set_ocr_frame(self.cash_img)
-        if self.lossIndex < 4:
+        if self.lossIndex < 10:  #连续LOSS<10次继续下注
             self.thread_pool.submit(
                 self.match_Handler.handle_betBegin_match_auto,
                 result_data,
                 self.nextBetMount,
+                self.betcolor
             )
         else:
             self.lossIndex=0
@@ -693,15 +703,30 @@ class Win(QMainWindow):
 
     def clickTest(self, result_data=None, Client=None):
         """处理点击测试操作"""
-        # 动态获取client对象
-
-        # if Client is None:
-        #     Client=self.client
-        # self.thread_pool.submit(
-        #     self.handle_tableList
-        #
-        # )
-        self.start_work()
+        
+        self.on_click_back()
+        time.sleep(1)
+        self.on_click_back()
+        time.sleep(1)
+        self.on_click_home()
+        time.sleep(2)
+        self.on_click_home()
+        time.sleep(5)
+        self.client.control.click(910, 1690, times=3)  # 点击桌面微信图标
+        time.sleep(5)
+        self.client.control.click(492, 390, 0.3)  # 选择联系人
+        time.sleep(2)
+        self.client.control.click(492, 2142, 0.3)  # 点击微信输入框
+        time.sleep(2)
+        self.client.control.click(951, 1870, 0.3)  # 点击L字母
+        time.sleep(1)
+        self.client.control.click(972, 1360, 0.3)  # 点击发送
+        time.sleep(0.5)
+        self.on_click_back()
+        time.sleep(1)
+        self.on_click_back()
+        time.sleep(1)
+        self.on_click_home()
 
     def on_choice(self):
         if self.radio1.isChecked():
@@ -727,12 +752,14 @@ class Win(QMainWindow):
                 "{:.4f}".format(result['match_positions'][0]['confidence'])
             )
             self.winCount += 1
+            self.betcolor=self.betcolor  # 维持下注bank or player
             self.win_matching_error_label.setText(f"\nwin匹配次数: {result['match_count']},{self.winCount}")
             self.stair.update(True)
             #self.stair.update_sj(False)
             self.lastWin=True
             self.lossIndex= 0
             self.nextBetMount=self.stair.get_bet()
+            #self.nextColor = self.stair.get_bet_sequence()
             print(self.nextBetMount,self.stair.current_level,self.stair.current_level,self.timelabel.text())
             self.lastLoss=False
             self.lastFair=False
@@ -748,6 +775,7 @@ class Win(QMainWindow):
                 "{:.4f}".format(result['match_positions'][0]['confidence'])
             )
             self.lossCount += 1
+            self.betcolor = 1 - self.betcolor # 切换下注bank or player
             self.lossIndex += 1
             self.loss_matching_error_label.setText(f"\nLoss匹配次数: {result['match_count']},{self.lossCount}")
             #self.stair.update_sj(True)
@@ -865,13 +893,14 @@ class Win(QMainWindow):
             # 格式化显示
             # 目标金额检测函数
             # 检查是否达到停止服务的阈值
-            if new_cash >= self.cashBet:
-                self.cashBet=int(self.cashBet+1200)
+            if round(self.cashBet * 1, 2)+6000 > new_cash >= self.cashBet:
+                
+                self.cashBet=int(self.cashBet+self.cash_goal)  #新目标
                 self.bet_cash_text.setText(f'{self.cashBet}')
                 self.thread_pool.submit(self.sendingWechatWin)
                 self.stop_server()
                 self.mtimer_Work.start(1000*60*1)
-            if new_cash < round(self.cashBet * 0.6, 2):
+            if round(self.cashBet-30*self.base, 2)-6000 < new_cash < round(self.cashBet-30*self.base, 2):
                 self.bet_cash_text.setText(f'亏损超过30%，暂停')
                 self.thread_pool.submit(self.sendingWechatLoss)
                 #开始计时1小时,暂停游戏
@@ -928,7 +957,7 @@ class Win(QMainWindow):
         time.sleep(2)
         self.client.control.click(492, 2142, 0.3)  # 点击微信输入框
         time.sleep(2)
-        self.client.control.click(951, 1870, 0.3)  # 点击L字母
+        self.client.control.click(951, 1880, 0.3)  # 点击L字母
         time.sleep(1)
         self.client.control.click(972, 1360, 0.3)  # 点击发送
         time.sleep(0.5)
@@ -969,7 +998,7 @@ class Win(QMainWindow):
             check=False,
             timeout=10
         )
-        self.cashBet=self.cash+1200
+        self.cashBet=self.cash+1200 #新目标
         # 关闭背光
         self.on_click_home()
         self.htimer_fail.stop()
@@ -1042,28 +1071,52 @@ class Win(QMainWindow):
             self.client.device = adb.device(serial=device)
     def on_init(self):
         self.setWindowTitle(f"连接成功: {self.client.device_name}")
-
+    def toggle_video_display(self, state):
+    
+        if state == 2:  # Qt.Checked
+            # Video should be displayed
+            # If we have a current frame, update the display
+            if hasattr(self, 'current_frame') and self.current_frame is not None:
+                ratio = self.max_width / max(self.client.resolution)
+                image = QImage(
+                    self.current_frame,
+                    self.current_frame.shape[1],
+                    self.current_frame.shape[0],
+                    self.current_frame.shape[1] * 3,
+                    QImage.Format.Format_BGR888,
+                )
+                pix = QPixmap.fromImage(image)
+                pix.setDevicePixelRatio(1/ratio)
+                self.screen1.setPixmap(pix)
+        else:  # Qt.Unchecked
+            # Clear the display when checkbox is unchecked
+            self.screen1.clear()
+            self.screen1.setText('视频流已隐藏')
     def on_frame(self, frame):
         app.processEvents()
         if frame is not None:
-
             ratio = self.max_width / max(self.client.resolution)
             # 每帧线路检测
             self.frame_view = frame[:]
             self.lineChange_thread.set_current_frame(self.frame_view)
             self.win_loss_thread.set_current_frame(self.frame_view)
-
-            image = QImage(
-                frame,
-                frame.shape[1],
-                frame.shape[0],
-                frame.shape[1] * 3,
-                QImage.Format.Format_BGR888,
-            )
-            pix=QPixmap.fromImage(image)
-            pix.setDevicePixelRatio(1/ratio)
-            self.screen1.setPixmap(pix)
-
+            # Only update the video display if checkbox is checked
+            if self.video_display_checkbox.isChecked():
+                image = QImage(
+                    frame,
+                    frame.shape[1],
+                    frame.shape[0],
+                    frame.shape[1] * 3,
+                    QImage.Format.Format_BGR888,
+                )
+                pix = QPixmap.fromImage(image)
+                pix.setDevicePixelRatio(1/ratio)
+                self.screen1.setPixmap(pix)
+            else:
+                # Clear the display when checkbox is unchecked
+                self.screen1.clear()
+                self.screen1.setText('视频流已隐藏')
+    
 
 
 
