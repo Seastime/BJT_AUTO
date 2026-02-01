@@ -90,7 +90,8 @@ class Win(QMainWindow):
         self.cash=0.00
         self.cash_goal=0
         self.cash_img=np.zeros((cashh,cashw,3),np.uint8)
-        self.cashBet=0.00
+        self.cashBet=10  #盈利目标金额绝对值
+        self.cashtextupdate_count = 0
         self.confidence=-1
 
 
@@ -409,7 +410,7 @@ class Win(QMainWindow):
         self.stair=StairsClass.StaircaseBettingSystem(self.baseBetList)
 
         # 操作信号流
-        self.match_Handler=MatchHandlerClass.TemplateMatchingHandler(state_manager=self.operation_state,Client=self.client)
+        self.match_Handler=MatchHandlerClass.TemplateMatchingHandler(state_manager=self.operation_state,Client=self.client,Base=self.base)
 
         #切换线路处理
         self.win_loss_thread.win_result.connect(self.update_win_match_result)
@@ -521,20 +522,20 @@ class Win(QMainWindow):
         self.start_server()
 
     def start_server(self):
-        # 1. 检测目标 QLineEdit 是否输入了有效的目标数字
-        target_input = self.bet_cash_text.text()  # 假设目标控件名为 target_lineedit
+        # # 1. 检测目标 QLineEdit 是否输入了有效的目标数字
+        # target_input = self.bet_cash_text.text()  # 假设目标控件名为 target_lineedit
 
-        # 验证输入是否为有效数字（使用验证器确保输入是整数）
-        if not target_input.isdigit():
-            QMessageBox.warning(self, "输入错误", "请输入有效的数字！")
-            return
+        # # 验证输入是否为有效数字（使用验证器确保输入是整数）
+        # if not target_input.isdigit():
+        #     QMessageBox.warning(self, "输入错误", "请输入有效的数字！")
+        #     return
 
-        target_value = int(target_input)
+        # target_value = int(target_input)
 
-        # 检查是否在有效范围内（示例：0-255）F
-        if not (0 < target_value <= 100000):
-            QMessageBox.warning(self, "范围错误", "请输入1-100000之间的数字！")
-            return
+        # # 检查是否在有效范围内（示例：0-255）F
+        # if not (0 < target_value <= 100000):
+        #     QMessageBox.warning(self, "范围错误", "请输入1-100000之间的数字！")
+        #     return
 
         # 2. 调低手机背光
         subprocess.run(
@@ -889,19 +890,24 @@ class Win(QMainWindow):
             new_cash = round(float(num_float), 2)
             self.cash = new_cash
             self.cashtext.setText(f"{new_cash:.2f}")
-
+            self.cashtextupdate_count += 1
+            self.cash_goal = 30*self.base
+            if self.cashtextupdate_count == 1:
+                 self.cashBet=int(new_cash+self.cash_goal)
+                 self.bet_cash_text.setText(f'{self.cashBet}')
             # 格式化显示
             # 目标金额检测函数
             # 检查是否达到停止服务的阈值
-            if round(self.cashBet * 1, 2)+6000 > new_cash >= self.cashBet:
-                
+            elif round(self.cashBet * 1, 2)+6000 > new_cash >= self.cashBet and self.cashtextupdate_count > 1:
                 self.cashBet=int(self.cashBet+self.cash_goal)  #新目标
                 self.bet_cash_text.setText(f'{self.cashBet}')
                 self.thread_pool.submit(self.sendingWechatWin)
                 self.stop_server()
                 self.mtimer_Work.start(1000*60*1)
-            if round(self.cashBet-30*self.base, 2)-6000 < new_cash < round(self.cashBet-30*self.base, 2):
+            elif round(self.cashBet-60*self.base, 2)-6000 < new_cash < round(self.cashBet-60*self.base, 2) and self.cashtextupdate_count > 1:
                 self.bet_cash_text.setText(f'亏损超过30%，暂停')
+                #self.cashBet=int(self.cashBet-self.cash_goal)  #新目标
+                self.cashtextupdate_count=0
                 self.thread_pool.submit(self.sendingWechatLoss)
                 #开始计时1小时,暂停游戏
                 self.stop_server()
@@ -998,8 +1004,10 @@ class Win(QMainWindow):
             check=False,
             timeout=10
         )
-        self.cashBet=self.cash+1200 #新目标
+        # self.cash_goal=30*self.base
+        # self.cashBet=self.cash+self.cash_goal #新目标
         # 关闭背光
+        self.cashtextupdate_count=0
         self.on_click_home()
         self.htimer_fail.stop()
         # 重启服务

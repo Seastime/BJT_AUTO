@@ -7,11 +7,13 @@ import random
 
 class TemplateMatchingHandler(QObject):
     """处理模板匹配结果的槽函数类"""
-    def __init__(self,state_manager,Client):
+    def __init__(self,state_manager,Client,Base):
         super().__init__()
         self.state=state_manager
         self.client=Client
         self.ratio_auto=2.63
+        self.base=Base
+
     @Slot(dict)
     def handle_lineChange_match_auto(self, result_data: dict):
         """处理线路切换模板匹配结果的槽函数"""
